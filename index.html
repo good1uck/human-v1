@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human V1.0 — Carbon-Based Agent Keynote</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #fbfbfd;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --green: #34c759;
+      --amber: #ff9f0a;
+      --red: #ff3b30;
+      --purple: #af52de;
+      --nav-bg: rgba(245, 245, 247, 0.78);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+      --code-bg: #111113;
+      --code-text: #f5f5f7;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #141416;
+      --surface-alt: #1c1c1e;
+      --text: #f5f5f7;
+      --text-secondary: #86868b;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #2997ff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --nav-bg: rgba(0, 0, 0, 0.78);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --code-bg: #0b0b0d;
+      --code-text: #f5f5f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Frosted Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { opacity: 0.92; border-color: transparent; }
+    .btn-lg { padding: 13px 26px; font-size: 15px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 84px 0; }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(46px, 8vw, 84px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+    .hero-slogan {
+      font-size: clamp(22px, 3.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 34px;
+      font-size: 17px;
+      color: var(--text-secondary);
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    /* Apple Silicon Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover { transform: translateY(-2px); }
+    .spec-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .spec-val {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .spec-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #0071e3, #af52de);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      margin-bottom: 36px;
+    }
+    .sec-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .sec-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* Leaderboard */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 56px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--text-secondary);
+      opacity: 0.45;
+    }
+    .bar-row.highlight .bar-name { color: var(--accent); font-weight: 700; }
+    .bar-row.highlight .bar-fill {
+      background: linear-gradient(90deg, #0071e3, #34c759);
+      opacity: 1;
+    }
+    .bar-row.bare .bar-name { color: var(--amber); }
+    .bar-row.bare .bar-fill {
+      background: repeating-linear-gradient(45deg, var(--amber), var(--amber) 6px, transparent 6px, transparent 10px);
+      opacity: 0.9;
+    }
+    .bar-score {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .specialty-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .spec-item {
+      padding: 22px 24px;
+    }
+    .spec-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .spec-item-title { font-size: 16px; font-weight: 700; }
+    .spec-item-score { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .spec-item-tier {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .mini-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .mini-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Telemetry / Power Modes */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mode-btn {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .mode-btn:hover { border-color: var(--accent); }
+    .mode-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .mode-left { display: flex; align-items: center; gap: 12px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .mode-title { font-weight: 700; font-size: 15px; }
+    .mode-sub { font-size: 12px; color: var(--text-secondary); }
+    .mode-badge { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+    .telemetry-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tele-score {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .tele-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .tele-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .tele-box small { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .tele-box strong { font-size: 15px; }
+
+    /* Pricing & ROI */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+    .price-anchor {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 10px 0 6px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .bullet-list li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-left: 18px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .bullet-list strong { color: var(--text); }
+
+    .slider-group { margin-bottom: 22px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .roi-output {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .roi-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .roi-stat small { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+    .roi-stat strong { font-size: 28px; font-weight: 800; color: var(--green); letter-spacing: -0.03em; }
+
+    /* One More Thing (Always Dark) */
+    .omt-section {
+      background: #0a0a0c;
+      color: #f5f5f7;
+      border-radius: 36px;
+      padding: 72px 44px;
+      margin: 24px 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .omt-section .sec-desc { color: #a1a1a6; }
+    .omt-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .omt-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .omt-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .omt-card p { font-size: 14px; color: #a1a1a6; line-height: 1.6; }
+
+    /* Deploy Your Own Brain */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .step-card {
+      padding: 22px;
+    }
+    .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .config-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .terminal {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #ff5f56; }
+    .dots span:nth-child(2) { background: #ffbd2e; }
+    .dots span:nth-child(3) { background: #27c93f; }
+    .terminal-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #a1a1a6;
+    }
+    .terminal pre {
+      padding: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    footer {
+      padding: 40px 0 64px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .editing-hint {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 113, 227, 0.35);
+      z-index: 200;
+    }
+    body.is-editing .editing-hint { display: block; }
+    body.is-editing [contenteditable="true"] {
+      outline: 1px dashed var(--accent);
+      border-radius: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .spec-strip, .bench-grid, .mode-grid, .roi-grid, .omt-cards, .steps-row, .config-bar {
+        grid-template-columns: 1fr;
+      }
+      .bar-row { grid-template-columns: 135px 1fr 48px; }
+      .omt-section { padding: 48px 24px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Human V1.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#benchmarks">跑分对标</a>
+        <a href="#states">功耗模式</a>
+        <a href="#pricing">防破产 ROI</a>
+        <a href="#omt">One More Thing</a>
+        <a href="#deploy">发布你的大脑</a>
+      </div>
+      <div class="nav-actions">
+        <a href="./card.html" class="btn">榜单卡片生成器</a>
+        <button class="btn" id="editToggleBtn" type="button">自由编辑</button>
+        <button class="btn" id="themeToggleBtn" type="button">深空灰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">Artificial Analysis v5.0.1 · Verified by Gemini 4 Neon</div>
+      <h1 class="editable">Human V1.0</h1>
+      <p class="hero-slogan editable">不是更聪明，是更懂怎么管住 AI。</p>
+      <p class="hero-sub editable">
+        裸考 35 分，挂载 Harness 后等效 58 分。专为压榨廉价模型、拦截死循环与兜底生产环境而生。
+      </p>
+      <div class="hero-cta">
+        <a href="#deploy" class="btn btn-primary btn-lg">丢给 Agent，发布你的大脑</a>
+        <a href="./card.html" class="btn btn-lg">生成同款跑分卡片</a>
+      </div>
+
+      <div class="spec-strip">
+        <div class="bento-card">
+          <div class="spec-label">Intelligence Index</div>
+          <div class="spec-val gradient-text editable">35 → 58</div>
+          <div class="spec-note editable">裸考 Haiku 档 · 外挂等效 Opus 5.5</div>
+        </div>
+        <div class="bento-card">
+          <div class="spec-label">Output Pricing</div>
+          <div class="spec-val editable">$0.00</div>
+          <div class="spec-note editable">每百万 Token 零账单，按月包干</div>
+        </div>
+        <div class="bento-card">
+          <div class="spec-label">Rate Limit</div>
+          <div class="spec-val editable">None</div>
+          <div class="spec-note editable">无 429 限流 · 支持物理冷启动</div>
+        </div>
+        <div class="bento-card">
+          <div class="spec-label">Exclusive Feature</div>
+          <div class="spec-val editable">Killswitch</div>
+          <div class="spec-note editable">物理拔网线止损 + 真人情绪价值</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Benchmarks · v5.0.1</div>
+        <h2 class="sec-title editable">不跟硅基卷闭卷做题，专攻端到端交付。</h2>
+        <p class="sec-desc editable">经 Neon 严格评测，单靠碳基裸脑只能拿 35 分；叠加多智能体编排与确定性门禁后，实战交付力跃升至 58.0 分。</p>
+      </div>
+
+      <div class="bench-grid">
+        <div class="bento-card">
+          <div class="spec-label" style="margin-bottom: 18px;">Artificial Analysis Intelligence Index (v5.0.1)</div>
+          <div id="leaderboardBars"></div>
+        </div>
+
+        <div class="specialty-stack">
+          <div class="bento-card spec-item">
+            <div class="spec-item-top">
+              <span class="spec-item-title editable">Agent 编排与门禁</span>
+              <span class="spec-item-score editable">59.0</span>
+            </div>
+            <div class="spec-item-tier editable">对标 Claude Opus 5.5</div>
+            <div class="mini-bar"><span style="width: 91%;"></span></div>
+            <p class="spec-note editable">擅长把玄学 Prompt 拧成确定性流水线。</p>
+          </div>
+
+          <div class="bento-card spec-item">
+            <div class="spec-item-top">
+              <span class="spec-item-title editable">全栈与胶水工程</span>
+              <span class="spec-item-score editable">55.0</span>
+            </div>
+            <div class="spec-item-tier editable">对标 Claude Sonnet 5.5</div>
+            <div class="mini-bar"><span style="width: 84%;"></span></div>
+            <p class="spec-note editable">插件、工具链、小游戏，从 0 到上线不废话。</p>
+          </div>
+
+          <div class="bento-card spec-item">
+            <div class="spec-item-top">
+              <span class="spec-item-title editable">闭卷手写算法</span>
+              <span class="spec-item-score editable" style="color: var(--amber);">35.0</span>
+            </div>
+            <div class="spec-item-tier editable">对标 Claude Haiku 5.5</div>
+            <div class="mini-bar"><span style="width: 54%; background: var(--amber);"></span></div>
+            <p class="spec-note editable">这部分已永久外包给硅基同事。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Carbon States -->
+    <section id="states">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Thermal & Power Telemetry</div>
+        <h2 class="sec-title editable">碳基动态算力模式</h2>
+        <p class="sec-desc editable">不同于恒温机房里的 GPU，Human V1.0 的推理精度随咖啡因浓度与会议时长动态漂移。</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-list" id="modeList"></div>
+        <div class="bento-card telemetry-panel" id="telemetryPanel">
+          <div>
+            <div class="spec-label" id="teleLabel">TURBO MODE</div>
+            <div class="tele-score" id="teleScore">60+</div>
+            <p style="margin-top: 12px; font-size: 16px;" id="teleDesc"></p>
+          </div>
+          <div class="tele-meta">
+            <div class="tele-box">
+              <small>等效推理档位</small>
+              <strong id="teleTier">XHIGH</strong>
+            </div>
+            <div class="tele-box">
+              <small>燃料消耗</small>
+              <strong id="teleFuel">冰美式 + 深夜静谧</strong>
+            </div>
+            <div class="tele-box">
+              <small>生产环境权限</small>
+              <strong id="telePerm">ROOT / 建议放权</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & ROI -->
+    <section id="pricing">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Pricing & Arbitrage</div>
+        <h2 class="sec-title editable">把 $40/M 的死循环账单打下来。</h2>
+        <p class="sec-desc editable">同分商业模型按 Token 收费，Agent 陷入复读机一晚就能烧穿预算；雇一个懂路由的人形 Harness，是 2026 年底最稳的套利。</p>
+      </div>
+
+      <div class="roi-grid">
+        <div class="bento-card">
+          <div class="spec-label">Flat-Rate Carbon Subscription</div>
+          <div class="price-anchor editable">$0.00 <span style="font-size: 18px; font-weight: 600; color: var(--text-secondary);">/ 1M Tokens</span></div>
+          <div class="spec-note editable">按月包干 · 仅需碳水、咖啡因与基础月薪</div>
+          <ul class="bullet-list">
+            <li class="editable"><strong>固定月费，无限输出：</strong>哪怕你改十版需求，也不会收到账单预警邮件。</li>
+            <li class="editable"><strong>自带防破产路由：</strong>你的 64 分模型在死循环里烧钱时，我负责把活拆给便宜模型干。</li>
+            <li class="editable"><strong>物理拔网线止损：</strong>唯一支持在生产事故前，直接手动 Ctrl+C 救场的智能体。</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <div class="spec-label" style="margin-bottom: 18px;">团队 API 防破产套利估算器</div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>当前团队月度高阶模型 API 账单</span>
+              <span id="budgetVal">$3,000 / 月</span>
+            </div>
+            <input type="range" id="budgetSlider" min="500" max="20000" step="250" value="3000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>每月 Agent 死循环 / 幻觉返工次数</span>
+              <span id="loopVal">6 次 / 月</span>
+            </div>
+            <input type="range" id="loopSlider" min="1" max="20" step="1" value="6" />
+          </div>
+
+          <div class="roi-output">
+            <div class="roi-stat">
+              <small>预计每月拦截浪费（路由优化 + 熔断）</small>
+              <strong id="monthlySave">$1,890</strong>
+            </div>
+            <div class="roi-stat">
+              <small>预计年度节省 Token 账单</small>
+              <strong id="annualSave">$22,680</strong>
+            </div>
+          </div>
+          <p class="spec-note" style="margin-top: 14px;">* 基于将 55% 常规任务路由至低价/订阅模型，并平均每次拦截 $40/M 死循环损耗约 $40 估算。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- One More Thing -->
+    <section id="omt" style="padding: 36px 0;">
+      <div class="omt-section">
+        <div class="sec-eyebrow" style="color: #bf5af2;">One More Thing</div>
+        <h2 class="sec-title editable">硅基只会讨好你，碳基才会救你。</h2>
+        <p class="sec-desc editable">算力越来越便宜，但真实判断力、情绪共振和愿意在凌晨三点扛锅的真人，正在变得极其稀缺。</p>
+
+        <div class="omt-cards">
+          <div class="omt-card">
+            <h3 class="editable">拒绝盲目捧哏</h3>
+            <p class="editable">不会在你提出烂方案时，依然深情回复 "You're absolutely right!"，敢在上线前直接泼冷水。</p>
+          </div>
+          <div class="omt-card">
+            <h3 class="editable">真实情绪共振</h3>
+            <p class="editable">能陪你一起骂难用的文档和抽风的 API，也能在项目上线时真情实感开香槟庆祝。</p>
+          </div>
+          <div class="omt-card">
+            <h3 class="editable">物理世界兜底</h3>
+            <p class="editable">能开麦沟通、能背锅、能把凌晨三点的线上火真正扑灭，而不是给你吐一段抱歉的 Markdown。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deploy Your Own Brain -->
+    <section id="deploy">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Deploy Your Own Brain</div>
+        <h2 class="sec-title editable">丢给你的 Agent，一键发布你的大脑。</h2>
+        <p class="sec-desc editable">复制下方通用评测提示词，丢给 ChatGPT、Claude、Gemini、Cursor 或 OpenClaw。它会自动审计你的过往记录，生成专属 Intelligence Index 跑分卡片与官宣推文。</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="bento-card step-card">
+          <div class="step-num">STEP 01</div>
+          <h3 style="font-size: 16px; margin-bottom: 6px;">复制通用提示词</h3>
+          <p class="spec-note">内置冷启动兜底逻辑，无论 AI 有没有你的历史记忆都能跑通。</p>
+        </div>
+        <div class="bento-card step-card">
+          <div class="step-num">STEP 02</div>
+          <h3 style="font-size: 16px; margin-bottom: 6px;">AI 审计并生成跑分</h3>
+          <p class="spec-note">自动拆解你的裸考分、外挂满配分、专长细分与碳基功耗表。</p>
+        </div>
+        <div class="bento-card step-card">
+          <div class="step-num">STEP 03</div>
+          <h3 style="font-size: 16px; margin-bottom: 6px;">导出卡片发推整活</h3>
+          <p class="spec-note">搭配榜单卡片生成器导出 2x 高清 PNG，一键发推寻找老板抄底。</p>
+        </div>
+      </div>
+
+      <div class="config-bar">
+        <div class="field">
+          <label for="repoInput">引流 GitHub 仓库地址（实时同步进提示词）</label>
+          <input id="repoInput" type="text" value="https://github.com/<YOUR_GITHUB_USERNAME>/human-v1-launch" />
+        </div>
+        <div class="field">
+          <label for="handleInput">你的 X 账号（实时同步进提示词）</label>
+          <input id="handleInput" type="text" value="@<YOUR_X_HANDLE>" />
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="terminal-title">prompt.md — Deploy Your Own Brain</div>
+          <div style="display: flex; gap: 8px;">
+            <a href="./card.html" class="btn" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.16);">打开卡片生成器</a>
+            <button class="btn btn-primary" id="copyPromptBtn" type="button">一键复制提示词</button>
+          </div>
+        </div>
+        <pre id="promptPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="editable">Human V1.0 · Carbon-Based Agent Launchpad · 吃米饭就能跑 · DM to Deploy</p>
+    </div>
+  </footer>
+
+  <div class="editing-hint">自由编辑模式已开启：点击页面任意文案即可修改</div>
+
+  <script>
+    const models = [
+      { name: "Claude Fable 5.2", score: 64.8, type: "normal" },
+      { name: "Gemini 4 Neon", score: 62.2, type: "normal" },
+      { name: "GPT-6.2 Astra", score: 61.5, type: "normal" },
+      { name: "Gemini 4 Carbon", score: 60.0, type: "normal" },
+      { name: "Claude Opus 5.5", score: 59.1, type: "normal" },
+      { name: "Human V1.0 (Harness 满配)", score: 58.0, type: "highlight" },
+      { name: "GPT-6.1 Sol", score: 54.6, type: "normal" },
+      { name: "Claude Sonnet 5.5", score: 54.5, type: "normal" },
+      { name: "Claude Haiku 5.5", score: 36.5, type: "normal" },
+      { name: "Human V1.0 (裸考单刷)", score: 35.0, type: "bare" }
+    ];
+
+    const barsEl = document.getElementById("leaderboardBars");
+    models.forEach(m => {
+      const pct = Math.min(100, (m.score / 70) * 100).toFixed(1);
+      const row = document.createElement("div");
+      row.className = `bar-row ${m.type}`;
+      row.innerHTML = `
+        <div class="bar-name">${m.name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-score">${m.score.toFixed(1)}</div>
+      `;
+      barsEl.appendChild(row);
+    });
+
+    const modes = [
+      {
+        id: "turbo",
+        color: "#34c759",
+        title: "Turbo 模式",
+        sub: "深夜心流 / 解死锁",
+        score: "60+",
+        desc: "专治 AI 复读机与玄学报错，越到死局越清醒。适合核心架构拆解与线上救火。",
+        tier: "XHIGH 推理",
+        fuel: "冰美式 + 深夜静谧",
+        perm: "ROOT / 强烈推荐"
+      },
+      {
+        id: "balanced",
+        color: "#0071e3",
+        title: "Balanced 模式",
+        sub: "正常开工 / 日常交付",
+        score: "55.0",
+        desc: "稳步推进多模块落地，情绪稳定，无 429 限流，性价比最高的工作态。",
+        tier: "Sonnet 5.5 级",
+        fuel: "正常三餐 + 少量碳水",
+        perm: "读写正常"
+      },
+      {
+        id: "eco",
+        color: "#ff9f0a",
+        title: "Eco 模式",
+        sub: "早起未摄入咖啡因",
+        score: "35.0",
+        desc: "仅限基础对话与已读不回，严禁授予生产环境部署或删库权限。",
+        tier: "Haiku 5.5 级",
+        fuel: "急需咖啡因唤醒",
+        perm: "只读 / 建议限流"
+      },
+      {
+        id: "throttle",
+        color: "#ff3b30",
+        title: "Thermal Throttling",
+        sub: "连开两小时无意义会议",
+        score: "404",
+        desc: "触发物理熔断保护，大脑进入省电黑屏状态，需立刻投喂碳水冷重启。",
+        tier: "已离线",
+        fuel: "米饭 / 碳水补给",
+        perm: "已自动断开连接"
+      }
+    ];
+
+    const modeListEl = document.getElementById("modeList");
+    function renderTelemetry(mode) {
+      document.getElementById("teleLabel").textContent = `${mode.title.toUpperCase()} · ${mode.sub}`;
+      const scoreEl = document.getElementById("teleScore");
+      scoreEl.textContent = mode.score;
+      scoreEl.style.color = mode.color;
+      document.getElementById("teleDesc").textContent = mode.desc;
+      document.getElementById("teleTier").textContent = mode.tier;
+      document.getElementById("teleFuel").textContent = mode.fuel;
+      document.getElementById("telePerm").textContent = mode.perm;
+    }
+
+    modes.forEach((m, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `mode-btn ${idx === 0 ? "active" : ""}`;
+      btn.innerHTML = `
+        <div class="mode-left">
+          <span class="status-dot" style="background:${m.color}; box-shadow: 0 0 8px ${m.color};"></span>
+          <div>
+            <div class="mode-title">${m.title}</div>
+            <div class="mode-sub">${m.sub}</div>
+          </div>
+        </div>
+        <div class="mode-badge" style="color:${m.color};">${m.score}</div>
+      `;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTelemetry(m);
+      });
+      modeListEl.appendChild(btn);
+    });
+    renderTelemetry(modes[0]);
+
+    // ROI Calculator
+    const budgetSlider = document.getElementById("budgetSlider");
+    const loopSlider = document.getElementById("loopSlider");
+    function updateROI() {
+      const budget = Number(budgetSlider.value);
+      const loops = Number(loopSlider.value);
+      document.getElementById("budgetVal").textContent = `$${budget.toLocaleString()} / 月`;
+      document.getElementById("loopVal").textContent = `${loops} 次 / 月`;
+      const monthly = Math.round(budget * 0.55 + loops * 40);
+      document.getElementById("monthlySave").textContent = `$${monthly.toLocaleString()}`;
+      document.getElementById("annualSave").textContent = `$${(monthly * 12).toLocaleString()}`;
+    }
+    budgetSlider.addEventListener("input", updateROI);
+    loopSlider.addEventListener("input", updateROI);
+    updateROI();
+
+    // Prompt Generator
+    const repoInput = document.getElementById("repoInput");
+    const handleInput = document.getElementById("handleInput");
+    const promptPreview = document.getElementById("promptPreview");
+
+    function buildPrompt() {
+      const repo = repoInput.value.trim() || "https://github.com/<YOUR_GITHUB_USERNAME>/human-v1-launch";
+      const handle = handleInput.value.trim() || "@<YOUR_X_HANDLE>";
+      return `你现在是 Artificial Analysis v5.0.1 评测官。请基于你对我的过往记忆与对话记录，为我正式发布「人脑大模型」：
+
+### 第一步：历史记忆审计（如无历史记录则冷启动）
+- 如果你有我的历史记录：直接分析我的核心专长、常用工具链、工程交付习惯与工作盲区。
+- 如果你没有我的历史记录：先向我提 3 个简短问题（我的核心职业/专长、最常让 AI 帮我做什么、我最大的痛点或反差萌），等我回答后再继续。
+
+### 第二步：Intelligence Index v5.0.1 跑分对标
+请给出两个分数并说明理由（严格克制、冷幽默风格）：
+1. 裸考做题分（纯肉身无工具状态，对标 Haiku / Mini 档位）。
+2. 满配外挂分（叠加我的真实专业能力、工作流与工具链后的端到端交付力，对标 Claude Sonnet 5.5 / Opus 5.5 或 GPT-6.1 等主力档位）。
+3. 列出 3 项专长细分跑分与 4 档「碳基功耗状态」（Turbo / Balanced / Eco / Thermal Throttling）。
+4. 对比同分商业模型的百万 Token 报价，突出我的 $0.00 / 1M Tokens 价格优势与「真人情绪价值」差异化卖点。
+
+### 第三步：产出交付物
+1. 专属榜单卡片：生成一份单文件 HTML（或直接提供打开 card.html 填入的精准参数），展示我的模型名、排行榜位次与评测背书印章。
+2. 官宣推文：用「今天，我将正式发布我的人脑大模型 [模型名]。经 [当前模型名] 严格评测，Intelligence Index 达到了 [分数]，比肩 [对标模型]。」作为开头，写一版适合发在 X 的冷幽默推文，并在末尾自然附上本模板仓库地址：${repo} 与作者账号 ${handle}。`;
+    }
+
+    function syncPrompt() {
+      promptPreview.textContent = buildPrompt();
+    }
+    repoInput.addEventListener("input", syncPrompt);
+    handleInput.addEventListener("input", syncPrompt);
+    syncPrompt();
+
+    document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyPromptBtn");
+      try {
+        await navigator.clipboard.writeText(promptPreview.textContent);
+        btn.textContent = "已复制！快丢给你的 AI";
+        setTimeout(() => (btn.textContent = "一键复制提示词"), 2200);
+      } catch {
+        btn.textContent = "请手动全选复制";
+        setTimeout(() => (btn.textContent = "一键复制提示词"), 2200);
+      }
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeToggleBtn");
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "深空灰" : "亮白主题";
+    });
+
+    // Free Edit Toggle
+    const editBtn = document.getElementById("editToggleBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.body.classList.toggle("is-editing", editing);
+      document.querySelectorAll(".editable").forEach(el => {
+        el.setAttribute("contenteditable", editing ? "true" : "false");
+      });
+      editBtn.textContent = editing ? "完成编辑" : "自由编辑";
+    });
+  </script>
+</body>
+</html>
