@@ -13,7 +13,7 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.html` | Human V1.0 发布会官网（跑分对标、碰基功耗模式、防破产 ROI 计算器、One More Thing 与裂变部署区） |
+| `index.html` | Human V1.0 发布会官网（跑分对标、碳基功耗模式、防破产 ROI 计算器、One More Thing 与裂变部署区） |
 | `card.html` | Artificial Analysis v5.0.1 榜单卡片生成器，支持实时重排、Neon 认证印章与 2x 高清 PNG 导出 |
 | `prompt.md` | 丢给任意 AI / Agent 的通用评测与发推提示词 |
 
